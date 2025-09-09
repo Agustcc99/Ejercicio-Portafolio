@@ -1,0 +1,246 @@
+/* Basic CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    width: 100%;
+    height: 100%;
+    color: #222;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+header {
+    background-color: hwb(34 84% 2%);
+    width: 100%;                
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* logo a la izquierda */
+    border-bottom: 1px solid #e5e5e5; 
+  }
+
+  nav {
+    width: 100%;
+    padding: 8px 16px;
+    display: flex;
+    justify-content:space-around;    
+    border-bottom: 1px solid #e5e5e5;
+    background-color: hwb(32 62% 27% / 0.573);
+    position: sticky; top: 0; z-index: 50;  /* se fija arriba al hacer scroll */
+  backdrop-filter: saturate(160%) blur(6px);
+
+  }
+
+  nav a{
+    padding: 10px 14px;
+    border-radius: 999px;
+    color: #475569;                          /* gris medio (muted) */
+    transition: background .2s ease, color .2s ease, transform .08s ease;
+    text-decoration: none;
+  } 
+
+.container {
+    max-width: 85%;           /* ancho máximo del contenido centrado */
+    margin: 0 auto;            /* centrar horizontalmente */
+    
+  }
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+#perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+#habilidades {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+#proyectos h2{
+    text-align: center;
+    margin-bottom: 16px;
+}
+.proyec {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+  }
+
+  
+  .proyec article {
+    flex: 1 1 300px;  /* mínimo 300px, luego se acomodan en fila */
+    max-width: 360px; 
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(2,6,23,.06);
+    transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+    text-align: center;
+  }
+  
+#proyectos h3 {
+    text-align: center;
+    margin-bottom: 16px;
+  }  
+  #proyectos article img {
+    width: 100%;
+    height: 200px;      /* altura uniforme */
+    object-fit: cover;  /* recorta sin deformar */
+  }
+
+
+#contacto{
+        background: linear-gradient(180deg, transparent, rgba(37,99,235,.06));
+        padding: 24px 0 32px;
+        margin-bottom: 32px;
+      
+}
+
+  #contacto .links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* agrega espacio igual entre ellos y en los bordes */
+    align-items:center;
+    gap: 25px;
+    
+    
+  }
+
+
+  #contacto .links a{
+    flex: 1 1 0;                    /*cada link ocupa el mismo ancho */
+    text-align: center;             /* texto centrado dentro de cada link */
+    white-space: nowrap;            /* evita saltos de línea en nombres largos */
+    text-decoration: none;
+    background-color: #6282d9;
+    color: #fff;
+    border: 1px solid transparent;
+    box-shadow: 0 8px 24px rgba(2,6,23,.06);
+    transform: translate(20px);
+    transition: all .2s ease;
+    border-radius: 10px;
+    
+  }
+
+  #contacto h2 {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+footer {
+    background-color: antiquewhite;
+    width: 100%;
+    text-align: center;
+    padding: 8px 0;
+    border-top: 1px solid #e5e5e5; 
+  }
+/* ======  Tipografía y espaciado ===== */
+main h1{
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 28px 0 6px;
+  }
+  section h2{
+    font-size: clamp(18px, 3vw, 28px);
+    margin: 8px 0 16px;
+  }
+  section{ margin: 36px 0; }
+  
+  /* ===== Nav mas prolijos ==== */
+  nav a:hover,
+  nav a:focus-visible{
+    background: rgba(37,99,235,.10);         /* azul suave */
+    color: #0f172a;                          /* texto más oscuro */
+    outline: none;
+  }
+  nav a:active{ transform: translateY(1px); }
+  
+  /* ==== Perfil ====== */
+
+  #perfil img{
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(2,6,23,.08);
+  }
+  
+  /* ===== Habilidades en Flex ====== */
+  #habilidades ul{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    padding: 0;
+  }
+  #habilidades li{
+    display: grid;
+    grid-template-columns: 40px 1fr;         /* icono + texto */
+    align-items: center;
+    gap: 12px;
+    min-width: 240px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(2,6,23,.06);
+    transition: transform .08s ease, box-shadow .2s ease;
+  }
+  #habilidades li:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(2,6,23,.10);
+  }
+  #habilidades small{ color: #475569; }
+/* ======  .proyec ====== */
+  .proyec article:hover{
+    transform: translateY(-20px);
+    box-shadow: 0 12px 28px rgba(2,6,23,.10);
+    border-color: rgba(37,99,235,.25);
+  }
+ 
+  .proyec article img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .proyec article p{
+    color: #475569;
+  }
+  
+  /* ====== Contacto botones ====== */
+  #contacto .links a:hover,
+  #contacto .links a:focus-visible{
+    background: #1d4ed8;    /* azul + oscuro */
+    outline: none;
+    transform:translateY(-5px);
+    transition: all .2s ease;
+  }
+  #contacto .links a:active{ translate: (5px); }
+  
+  /* ======Accesibilidad: focus ====== */
+  :focus-visible{
+    box-shadow: 0 0 0 3px rgba(37,99,235,.35);
+    border-radius: 6px;
+  }
+  
+  /* ===== Responsiv  ====== */
+  @media (max-width: 480px){
+    nav{ flex-wrap: wrap; gap: 6px; }
+    #perfil img{ width: 128px; height: 128px; }
+  }
+  
